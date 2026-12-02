@@ -1,5 +1,6 @@
-from bot.supply_demand import SupplyDemandfrom bot.market_data import MarketData
+from bot.market_data import MarketData
 from bot.market_structure import MarketStructure
+from bot.supply_demand import SupplyDemand
 from bot.state import MarketState
 
 
@@ -7,15 +8,22 @@ class TradingStrategy:
 
     def __init__(self):
 
-        print("Loading strategy...\n")
+        print("🚀 ASTRA Starting...\n")
 
+        # Load market data
         data = MarketData()
         candles = data.get_candles()
 
+        # Create market state
         state = MarketState()
 
+        # Analyse market structure
         structure = MarketStructure(candles, state)
-
         structure.analyse()
 
+        # Analyse supply & demand
+        supply_demand = SupplyDemand(candles, state)
+        supply_demand.analyse()
+
+        # Print summary
         state.summary()
