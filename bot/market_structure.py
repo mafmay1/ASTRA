@@ -14,6 +14,7 @@ class MarketStructure:
         self.state.swing_highs = []
         self.state.swing_lows = []
 
+        # Find swing highs and lows
         for i in range(1, len(highs) - 1):
 
             if highs[i] > highs[i - 1] and highs[i] > highs[i + 1]:
@@ -40,5 +41,21 @@ class MarketStructure:
             else:
                 self.state.trend = "Range"
 
-        print("Swing Highs:", self.state.swing_highs)
-        print("Swing Lows :", self.state.swing_lows)
+        # Premium / Discount
+        if self.state.swing_highs and self.state.swing_lows:
+
+            self.state.range_high = self.state.swing_highs[-1][1]
+            self.state.range_low = self.state.swing_lows[-1][1]
+
+            self.state.current_price = self.candles[-1]["close"]
+
+            self.state.equilibrium = (
+                self.state.range_high + self.state.range_low
+            ) / 2
+
+            if self.state.current_price > self.state.equilibrium:
+                self.state.in_premium = True
+                self.state.in_discount = False
+            else:
+                self.state.in_discount = True
+                self.state.in_premium = False
