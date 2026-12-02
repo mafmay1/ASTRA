@@ -1,5 +1,7 @@
 from bot.market_data import MarketData
 from bot.market_structure import MarketStructure
+from bot.external_structure import ExternalStructure
+from bot.swing_ranker import SwingRanker
 from bot.supply_demand import SupplyDemand
 from bot.state import MarketState
 
@@ -20,6 +22,14 @@ class TradingStrategy:
         # Analyse market structure
         structure = MarketStructure(candles, state)
         structure.analyse()
+
+        # Analyse external structure
+        external = ExternalStructure(state)
+        external.analyse()
+
+        # Rank major swings
+        swing_ranker = SwingRanker(state)
+        swing_ranker.analyse()
 
         # Analyse supply & demand
         supply_demand = SupplyDemand(candles, state)

@@ -11,37 +11,25 @@ class SupplyDemand:
         self.state.supply_zone = None
         self.state.demand_zone = None
 
-        # -----------------------------
-        # DEMAND
-        # -----------------------------
-        if self.state.swing_lows:
+        for swing in self.state.major_swings:
 
-            index = self.state.swing_lows[-1][0]
+            index = swing["index"]
 
-            if index > 0:
+            if index == 0:
+                continue
 
-                candle = self.candles[index - 1]
+            candle = self.candles[index - 1]
 
-                self.state.demand_zone = {
-                    "high": candle["high"],
-                    "low": candle["low"]
-                }
+            zone = {
+                "high": candle["high"],
+                "low": candle["low"]
+            }
 
-        # -----------------------------
-        # SUPPLY
-        # -----------------------------
-        if self.state.swing_highs:
+            if swing["type"] == "HIGH":
+                self.state.supply_zone = zone
 
-            index = self.state.swing_highs[-1][0]
-
-            if index > 0:
-
-                candle = self.candles[index - 1]
-
-                self.state.supply_zone = {
-                    "high": candle["high"],
-                    "low": candle["low"]
-                }
+            elif swing["type"] == "LOW":
+                self.state.demand_zone = zone
 
         print("Supply Zone :", self.state.supply_zone)
         print("Demand Zone :", self.state.demand_zone)
