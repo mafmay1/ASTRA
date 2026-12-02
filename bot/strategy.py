@@ -1,17 +1,21 @@
+from bot.market_data import MarketData
 from bot.market_structure import MarketStructure
+from bot.state import MarketState
 
 
 class TradingStrategy:
 
     def __init__(self):
 
-        print("Loading strategy...")
+        print("Loading strategy...\n")
 
-        highs = [100, 103, 105, 108]
-        lows = [95, 98, 101, 104]
+        data = MarketData()
+        candles = data.get_candles()
 
-        market = MarketStructure()
+        state = MarketState()
 
-        trend = market.get_trend(highs, lows)
+        structure = MarketStructure(candles, state)
 
-        print(f"Current Trend: {trend}")
+        structure.analyse()
+
+        state.summary()
