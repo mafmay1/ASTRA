@@ -3,6 +3,7 @@ from bot.market_structure import MarketStructure
 from bot.external_structure import ExternalStructure
 from bot.swing_ranker import SwingRanker
 from bot.supply_demand import SupplyDemand
+from bot.liquidity import Liquidity
 from bot.state import MarketState
 
 
@@ -34,6 +35,10 @@ class TradingStrategy:
         # Analyse supply & demand
         supply_demand = SupplyDemand(candles, state)
         supply_demand.analyse()
+
+        # Analyse liquidity
+        liquidity = Liquidity(state)
+        liquidity.analyse()
 
         # Print summary
         state.summary()

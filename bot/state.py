@@ -28,8 +28,11 @@ class MarketState:
         self.bearish_mss = False
 
         # Liquidity
-        self.buy_side_liquidity = False
-        self.sell_side_liquidity = False
+        self.buy_side_liquidity = []
+        self.sell_side_liquidity = []
+
+        self.nearest_buy_side = None
+        self.nearest_sell_side = None
 
         # Premium / Discount
         self.in_premium = False
@@ -69,6 +72,9 @@ class MarketState:
 
         print(f"Buy-side Liquidity: {self.buy_side_liquidity}")
         print(f"Sell-side Liquidity: {self.sell_side_liquidity}")
+
+        print(f"Nearest Buy-side: {self.nearest_buy_side}")
+        print(f"Nearest Sell-side: {self.nearest_sell_side}")
 
         print(f"Premium: {self.in_premium}")
         print(f"Discount: {self.in_discount}")
