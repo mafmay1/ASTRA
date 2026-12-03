@@ -6,6 +6,7 @@ from bot.supply_demand import SupplyDemand
 from bot.liquidity import Liquidity
 from bot.bos import BOSEngine
 from bot.fvg import FVGEngine
+from bot.entry import EntryEngine
 from bot.decision import DecisionEngine
 from bot.state import MarketState
 
@@ -89,6 +90,13 @@ class TradingStrategy:
 
         fvg = FVGEngine(candles, state)
         fvg.analyse()
+
+        # ============================
+        # Entry Engine
+        # ============================
+
+        entry = EntryEngine(state)
+        entry.analyse()
 
         # ============================
         # Decision

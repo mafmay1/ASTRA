@@ -9,7 +9,10 @@ class DecisionEngine:
 
         print(f"Trend: {self.state.trend}")
 
+        # -------------------------
         # Location
+        # -------------------------
+
         if self.state.in_discount:
             print("Location : Discount")
         elif self.state.in_premium:
@@ -19,66 +22,60 @@ class DecisionEngine:
 
         print()
 
-        # ==========================
-        # LONG SETUP
-        # ==========================
+        # -------------------------
+        # Bias
+        # -------------------------
 
-        if (
-            self.state.trend == "Bullish"
-            and self.state.in_discount
-            and self.state.demand_zone
-        ):
+        print(f"Bias      : {self.state.bias}")
 
-            print("Bias      : BUY")
+        # -------------------------
+        # Trade Ready
+        # -------------------------
 
-            if self.state.bullish_bos:
-                print("Structure : Bullish BOS ✅")
-            else:
-                print("Structure : Waiting")
+        if self.state.bias == "BUY":
 
-            if self.state.fvg:
-                print("FVG       : Present ✅")
-            else:
-                print("FVG       : None")
+            print("\n🚀 BUY SETUP READY\n")
 
-            if self.state.bullish_bos and self.state.fvg:
-                print("\n🚀 LONG SETUP READY")
-            else:
-                print("\n⏳ WAIT")
+            print(f"Entry  : {self.state.entry}")
+            print(f"Stop   : {self.state.stop_loss}")
+            print(f"Target : {self.state.take_profit}")
+            print(f"RR     : {self.state.risk_reward}")
 
             return
 
-        # ==========================
-        # SHORT SETUP
-        # ==========================
+        if self.state.bias == "SELL":
 
-        if (
-            self.state.trend == "Bearish"
-            and self.state.in_premium
-            and self.state.supply_zone
-        ):
+            print("\n🔻 SELL SETUP READY\n")
 
-            print("Bias      : SELL")
-
-            if self.state.bearish_bos:
-                print("Structure : Bearish BOS ✅")
-            else:
-                print("Structure : Waiting")
-
-            if self.state.fvg:
-                print("FVG       : Present ✅")
-            else:
-                print("FVG       : None")
-
-            if self.state.bearish_bos and self.state.fvg:
-                print("\n🔻 SHORT SETUP READY")
-            else:
-                print("\n⏳ WAIT")
+            print(f"Entry  : {self.state.entry}")
+            print(f"Stop   : {self.state.stop_loss}")
+            print(f"Target : {self.state.take_profit}")
+            print(f"RR     : {self.state.risk_reward}")
 
             return
 
-        # ==========================
-        # NO TRADE
-        # ==========================
+        # -------------------------
+        # Waiting
+        # -------------------------
 
-        print("⏳ NO HIGH PROBABILITY SETUP")
+        print("Status    : WAIT")
+
+        print("\nWaiting for confirmation...")
+
+        if self.state.trend == "Bullish":
+
+            if not self.state.bullish_bos:
+                print("• Bullish BOS missing")
+
+            if not self.state.fvg:
+                print("• Bullish FVG missing")
+
+        elif self.state.trend == "Bearish":
+
+            if not self.state.bearish_bos:
+                print("• Bearish BOS missing")
+
+            if not self.state.fvg:
+                print("• Bearish FVG missing")
+
+        print("\n⏳ NO TRADE")
