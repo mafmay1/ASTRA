@@ -5,6 +5,7 @@ from bot.swing_ranker import SwingRanker
 from bot.supply_demand import SupplyDemand
 from bot.liquidity import Liquidity
 from bot.bos import BOSEngine
+from bot.fvg import FVGEngine
 from bot.decision import DecisionEngine
 from bot.state import MarketState
 
@@ -15,20 +16,23 @@ class TradingStrategy:
 
         print("🚀 ASTRA Starting...\n")
 
-        # -----------------------------
+        # ============================
         # Load Market Data
-        # -----------------------------
+        # ============================
+
         data = MarketData()
         candles = data.get_candles()
 
-        # -----------------------------
+        # ============================
         # Create Market State
-        # -----------------------------
+        # ============================
+
         state = MarketState()
 
-        # -----------------------------
+        # ============================
         # Store Latest Candle
-        # -----------------------------
+        # ============================
+
         last = candles[-1]
 
         state.last_open = last["open"]
@@ -37,49 +41,64 @@ class TradingStrategy:
         state.last_close = last["close"]
         state.current_price = last["close"]
 
-        # -----------------------------
+        # ============================
         # Market Structure
-        # -----------------------------
+        # ============================
+
         structure = MarketStructure(candles, state)
         structure.analyse()
 
-        # -----------------------------
+        # ============================
         # External Structure
-        # -----------------------------
+        # ============================
+
         external = ExternalStructure(state)
         external.analyse()
 
-        # -----------------------------
-        # Rank Major Swings
-        # -----------------------------
-        swing_ranker = SwingRanker(state)
-        swing_ranker.analyse()
+        # ============================
+        # Swing Ranking
+        # ============================
 
-        # -----------------------------
-        # Supply & Demand
-        # -----------------------------
+        swings = SwingRanker(state)
+        swings.analyse()
+
+        # ============================
+        # Supply / Demand
+        # ============================
+
         supply_demand = SupplyDemand(candles, state)
         supply_demand.analyse()
 
-        # -----------------------------
+        # ============================
         # Liquidity
-        # -----------------------------
+        # ============================
+
         liquidity = Liquidity(state)
         liquidity.analyse()
 
-        # -----------------------------
+        # ============================
         # Break Of Structure
-        # -----------------------------
+        # ============================
+
         bos = BOSEngine(state)
         bos.analyse()
 
-        # -----------------------------
-        # Decision Engine
-        # -----------------------------
+        # ============================
+        # Fair Value Gap
+        # ============================
+
+        fvg = FVGEngine(candles, state)
+        fvg.analyse()
+
+        # ============================
+        # Decision
+        # ============================
+
         decision = DecisionEngine(state)
         decision.analyse()
 
-        # -----------------------------
-        # Print Summary
-        # -----------------------------
+        # ============================
+        # Summary
+        # ============================
+
         state.summary()
